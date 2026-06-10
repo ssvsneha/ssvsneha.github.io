@@ -110,7 +110,7 @@ const Hero = () => {
               className="text-lg text-gray-400 max-w-xl leading-relaxed"
               style={{ transitionDelay: '0.5s' }}
             >
-             Experienced professional with 4+ years of diverse expertise across data engineering, data analysis, software engineering, and cybersecurity. 
+             Experienced professional with 4.5+ years of diverse expertise across data engineering, data analysis, software engineering, and cybersecurity. 
              Skilled in developing robust data infrastructures, extracting actionable insights from complex datasets, and building secure, scalable software 
              solutions.
             </p>
@@ -163,7 +163,7 @@ const Hero = () => {
               style={{ transitionDelay: '0.8s' }}
             >
               {[
-                { value: '4+', label: 'Years Experience' },
+                { value: '4.5+', label: 'Years Experience' },
                 { value: '100+', label: 'Production Data Pipelines' },
                 { value: '99.9%', label: 'Uptime Achieved' },
               ].map((stat) => (
