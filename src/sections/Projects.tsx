@@ -23,42 +23,56 @@ const Projects = () => {
     return () => observer.disconnect();
   }, []);
 
-  const projects = [
+  const projects: {
+    title: string;
+    subtitle: string;
+    description: string;
+    image: string;
+    tags: string[];
+    metrics: { label: string; value: string }[];
+    links?: { label: string; href: string }[];
+  }[] = [
     {
-      title: 'Real-Time Analytics Pipeline',
-      subtitle: 'Event Processing at Scale',
-      description: 'Built a high-throughput streaming pipeline processing 10M+ events daily. Uses Kafka for ingestion, Spark Streaming for processing, and Elasticsearch for real-time analytics.',
+      title: 'Pipeline Triage Agent',
+      subtitle: 'Open-Source LLM Agent',
+      description: 'Open-source LLM agent that triages Airflow failures and opens fix PRs only when the cause is in code or config. Ran a 1,350-diagnosis study across three Claude models on 15 reproducible failures: specific root-cause guidance cut unsafe PRs from 15% to 3%.',
       image: 'gradient1',
-      tags: ['Apache Kafka', 'Spark Streaming', 'Elasticsearch', 'AWS'],
+      tags: ['Python', 'FastAPI', 'Airflow', 'Postgres', 'Docker', 'Claude'],
       metrics: [
-        { label: 'Events/Day', value: '10M+' },
-        { label: 'Latency', value: '<100ms' },
-        { label: 'Uptime', value: '99.9%' },
-      ]
+        { label: 'Diagnoses', value: '1,350' },
+        { label: 'Claude Models', value: '3' },
+        { label: 'Unsafe PRs', value: '15%→3%' },
+      ],
+      links: [
+        { label: 'GitHub', href: 'https://github.com/snehassv/pipeline-triage-agent' },
+        { label: 'DOI', href: 'https://doi.org/10.5281/zenodo.24378414' },
+      ],
     },
     {
-      title: 'Cloud Data Warehouse Migration',
-      subtitle: 'Enterprise-Scale Transformation',
-      description: 'Led migration from on-premise data warehouse to Snowflake, reducing query costs by 60% and improving performance by 5x. Implemented dbt for data transformation.',
+      title: 'Chat with Your Data',
+      subtitle: 'Gemini + BigQuery Analytics Assistant',
+      description: 'Streamlit app where users ask questions in plain English. Gemini reads the BigQuery table schema and writes the SQL, unsafe queries are blocked, failed queries are fixed and retried using the BigQuery error, and the results come back as a table plus a plain-English summary.',
       image: 'gradient2',
-      tags: ['Snowflake', 'dbt', 'Airflow', 'Python'],
+      tags: ['Python', 'Gemini API', 'BigQuery', 'Streamlit'],
       metrics: [
-        { label: 'Cost Reduction', value: '60%' },
-        { label: 'Performance', value: '5x' },
-        { label: 'Tables Migrated', value: '500+' },
-      ]
+        { label: 'Max Retries', value: '4' },
+        { label: 'Unsafe SQL', value: 'Blocked' },
+        { label: 'Row Limit', value: '100' },
+      ],
+      links: [
+        { label: 'GitHub', href: 'https://github.com/snehassv/chat-with-data-gemini-bigquery' },
+      ],
     },
     {
-      title: 'ML Feature Store',
-      subtitle: 'Feature Management Platform',
-      description: 'Developed a feature store enabling data scientists to discover, share, and serve ML features. Reduced model training time and improved feature consistency across teams.',
+      title: 'Product-Concept Agent',
+      subtitle: 'Runner-up, General Mills AI Hackathon',
+      description: 'Glean agent that turns broad consumer and market signals into structured, testable product-concept ideas. Built with a 6-person team and placed 2nd in the company AI hackathon.',
       image: 'gradient3',
-      tags: ['Python', 'Redis', 'PostgreSQL', 'FastAPI'],
+      tags: ['Glean', 'AI Agents'],
       metrics: [
-        { label: 'Features', value: '1000+' },
-        { label: 'Teams', value: '5' },
-        { label: 'Serving Latency', value: '<10ms' },
-      ]
+        { label: 'Hackathon', value: '2nd' },
+        { label: 'Team', value: '6' },
+      ],
     },
   ];
 
@@ -90,8 +104,8 @@ const Projects = () => {
             <span className="gradient-text">Projects</span>
           </h2>
           <p className="text-gray-400 max-w-2xl mx-auto">
-            A showcase of data engineering solutions I&apos;ve built, from real-time 
-            streaming pipelines to cloud data platforms.
+            AI and data projects I&apos;ve built, from triaging failed pipelines to
+            asking BigQuery questions in plain English.
           </p>
         </div>
 
@@ -171,12 +185,26 @@ const Projects = () => {
                       </span>
                     ))}
                   </div>
+
+                  {/* Links */}
+                  {project.links && (
+                    <div className="flex flex-wrap gap-3">
+                      {project.links.map((link) => (
+                        <a
+                          key={link.label}
+                          href={link.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 px-3 py-1.5 text-xs rounded-lg border border-[#d1e29d]/40 text-[#d1e29d] hover:bg-[#d1e29d]/10 transition-colors"
+                        >
+                          {link.label}
+                          <ArrowUpRight className="w-3 h-3" />
+                        </a>
+                      ))}
+                    </div>
+                  )}
                 </div>
 
-                {/* Corner Accent */}
-                <div className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity">
-                  <ArrowUpRight className="w-5 h-5 text-[#d1e29d]" />
-                </div>
               </div>
             </div>
           ))}

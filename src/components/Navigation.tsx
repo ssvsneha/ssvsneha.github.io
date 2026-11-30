@@ -17,6 +17,7 @@ const Navigation = ({ scrollY }: NavigationProps) => {
     { id: 'experience', label: 'Experience' },
     { id: 'projects', label: 'Projects' },
     { id: 'skills', label: 'Skills' },
+    { id: 'credentials', label: 'Credentials' },
     { id: 'contact', label: 'Contact' },
   ];
 
@@ -68,7 +69,7 @@ const Navigation = ({ scrollY }: NavigationProps) => {
               <div className="absolute inset-0 rounded-lg bg-[#d1e29d]/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
             </div>
             <span className="text-lg font-semibold text-white hidden sm:block">
-              Portfolio
+              Sneha Sriram
             </span>
           </button>
 

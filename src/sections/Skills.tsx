@@ -18,7 +18,6 @@ interface Skill {
   name: string;
   icon: React.ElementType;
   category: string;
-  level: number;
 }
 
 const Skills = () => {
@@ -29,112 +28,74 @@ const Skills = () => {
   const mouseRef = useRef({ x: 0, y: 0 });
   const animationRef = useRef<number | null>(null);
 
+  // Matches the Technical Skills section of the resume
   const categories = [
     { id: 'all', label: 'All Skills' },
-    { id: 'script', label: 'Languages & Scripting' },
-    { id: 'data', label: 'Data Engineering & Big Data' },
-    { id: 'cloud', label: 'Databases & Storage' },
-    { id: 'devops', label: 'Cloud & DevOps' },
-    { id: 'analytics', label: 'Analytics & AI' },
+    { id: 'script', label: 'Languages' },
+    { id: 'cloud', label: 'Cloud & Data Platforms' },
+    { id: 'data', label: 'Data Engineering' },
+    { id: 'sources', label: 'Data Sources' },
+    { id: 'devops', label: 'DevOps & Security' },
+    { id: 'ai', label: 'AI Tools' },
   ];
 
   const skills: Skill[] = [
+    // Languages
+    { name: 'Python', icon: Code2, category: 'script' },
+    { name: 'SQL', icon: Code2, category: 'script' },
+    { name: 'Java', icon: Code2, category: 'script' },
+    { name: 'PL/SQL', icon: Code2, category: 'script' },
 
-    // Languages & Scripting
-    { name: 'Python', icon: Code2, category: 'script', level: 90 },
-    { name: 'SQL', icon: Code2, category: 'script', level: 95 },
-    { name: 'Java', icon: Code2, category: 'script', level: 85 },
-    { name: 'Scala', icon: Code2, category: 'script', level: 95 },
-    { name: 'Go', icon: Code2, category: 'script', level: 95 },
-    { name: 'Cloud SQL', icon: Code2, category: 'script', level: 85 },
-    { name: 'R', icon: Code2, category: 'script', level: 85 },
-    { name: 'C', icon: Code2, category: 'script', level: 85 },
-    { name: 'Bash/Shell', icon: Code2, category: 'script', level: 85 },
-    { name: 'HTML', icon: Code2, category: 'script', level: 85 },
-    { name: 'JSON', icon: Code2, category: 'script', level: 85 },
-    { name: 'YAML', icon: Code2, category: 'script', level: 85 },
-    { name: 'DAX', icon: Code2, category: 'script', level: 85 },
-    { name: 'SOQL', icon: Code2, category: 'script', level: 95 },
-    { name: 'Cerner CCL', icon: Code2, category: 'script', level: 95 },
-    
-    // Data Engineering & Big Data
-    { name: 'VertexAI', icon: Database, category: 'data', level: 95 },
-    { name: 'PySpark', icon: Code2, category: 'data', level: 95 },
-    { name: 'Spark', icon: Code2, category: 'data', level: 95 },
-    { name: 'Hadoop', icon: Database, category: 'data', level: 90 },
-    { name: 'Dataproc', icon: Cpu, category: 'data', level: 85 },
-    { name: 'Data Fusion', icon: Workflow, category: 'data', level: 85 },
-    { name: 'Databricks', icon: Terminal, category: 'data', level: 95 },
-    { name: 'Dagster', icon: Layers, category: 'data', level: 95 },
-    { name: 'Airflow DAGs', icon: Layers, category: 'data', level: 85 },
-    { name: 'BQDTS', icon: Database, category: 'data', level: 95 },
-    { name: 'Kafka', icon: Layers, category: 'data', level: 95 },
-    { name: 'Amazon Kinesis', icon: Database, category: 'data', level: 95 },
-    { name: 'Flink', icon: Code2, category: 'data', level: 95 },
-    { name: 'DBT', icon: Code2, category: 'data', level: 95 },
-    { name: 'MuleSoft', icon: Database, category: 'data', level: 90 },
-    { name: 'Dataflow', icon: Cpu, category: 'data', level: 85 },
-    { name: 'Data Pipelines', icon: Workflow, category: 'data', level: 85 },
-    { name: 'Data Modeling', icon: Terminal, category: 'data', level: 95 },
-    { name: 'Data Orchestration', icon: Layers, category: 'data', level: 95 },
-    { name: 'Data Warehousing', icon: Layers, category: 'data', level: 85 },
-    { name: 'Data Governance', icon: Layers, category: 'data', level: 95 },
-    { name: 'ELT/ETL', icon: Database, category: 'data', level: 95 },
-    { name: 'MLOps', icon: Database, category: 'data', level: 95 },
+    // Cloud & Data Platforms
+    { name: 'BigQuery', icon: Cloud, category: 'cloud' },
+    { name: 'Dataflow', icon: Workflow, category: 'cloud' },
+    { name: 'Pub/Sub', icon: Workflow, category: 'cloud' },
+    { name: 'Cloud Composer', icon: Layers, category: 'cloud' },
+    { name: 'Airflow', icon: Layers, category: 'cloud' },
+    { name: 'Cloud Functions', icon: Cloud, category: 'cloud' },
+    { name: 'Dataproc', icon: Cpu, category: 'cloud' },
+    { name: 'PySpark', icon: Terminal, category: 'cloud' },
+    { name: 'BigQuery Data Transfer Service', icon: Database, category: 'cloud' },
+    { name: 'Cloud Storage', icon: Box, category: 'cloud' },
+    { name: 'Databricks', icon: Terminal, category: 'cloud' },
+    { name: 'AWS', icon: Server, category: 'cloud' },
 
-    // Databases & Storage
-    { name: 'BigQuery', icon: Cloud, category: 'cloud', level: 90 },
-    { name: 'Snowflake', icon: Server, category: 'cloud', level: 85 },
-    { name: 'Oracle', icon: Shield, category: 'cloud', level: 85 },
-    { name: 'PostgreSQL', icon: GitBranch, category: 'cloud', level: 95 },
-    { name: 'PL/SQL', icon: Workflow, category: 'cloud', level: 95 },
-    { name: 'Cloud SQL', icon: Shield, category: 'cloud', level: 85 },
-    { name: 'Bigtable', icon: Box, category: 'cloud', level: 85 },
-    { name: 'Firestore', icon: Box, category: 'cloud', level: 85 },
-    { name: 'MongoDB', icon: Box, category: 'cloud', level: 85 },
-    { name: 'DynamoDB', icon: Box, category: 'cloud', level: 85 },
-    { name: 'Amazon S3', icon: Box, category: 'cloud', level: 85 },
-    { name: 'Redis', icon: Box, category: 'cloud', level: 85 },
-    { name: 'Redshift', icon: Box, category: 'cloud', level: 85 },
-    { name: 'Salesforce', icon: Layers, category: 'cloud', level: 95 },
-    { name: 'ServiceNow', icon: Layers, category: 'cloud', level: 95 },
-    { name: 'Cloud Storage', icon: Cloud, category: 'cloud', level: 95 },
-    
-    //Cloud & DevOps
-    { name: 'GCP', icon: Cloud, category: 'devops', level: 90 },
-    { name: 'AWS', icon: Server, category: 'devops', level: 85 },
-    { name: 'Azure', icon: Shield, category: 'devops', level: 85 },
-    { name: 'Cloud Functions', icon: GitBranch, category: 'devops', level: 95 },
-    { name: 'Pub/Sub', icon: Workflow, category: 'devops', level: 95 },
-    { name: 'Cloud Run', icon: Shield, category: 'devops', level: 85 },
-    { name: 'Composer', icon: Box, category: 'devops', level: 85 },
-    { name: 'GKE', icon: Box, category: 'devops', level: 85 },
-    { name: 'Terraform', icon: Box, category: 'devops', level: 85 },
-    { name: 'Kubernetes', icon: Box, category: 'devops', level: 85 },
-    { name: 'Docker', icon: Box, category: 'devops', level: 85 },
-    { name: 'CI/CD Pipelines', icon: Box, category: 'devops', level: 85 },
-    { name: 'GitHub Actions', icon: GitBranch, category: 'devops', level: 85 },
-    { name: 'GitLab', icon: Box, category: 'devops', level: 85 },
-    { name: 'AWS Lambda', icon: Box, category: 'devops', level: 85 },
-    { name: 'AWS Glue', icon: Box, category: 'devops', level: 85 },
-    { name: 'AWS RDS', icon: Box, category: 'devops', level: 85 },
-    { name: 'AWS EC2', icon: Box, category: 'devops', level: 85 },
-    { name: 'AWS IAM', icon: Box, category: 'devops', level: 85 },
-    { name: 'AWS CloudWatch', icon: Box, category: 'devops', level: 85 },
-    { name: 'AWS Step Functions', icon: Box, category: 'devops', level: 85 },
-    { name: 'AWS SNS/SQS', icon: Box, category: 'devops', level: 85 },
-    { name: 'Linux', icon: Box, category: 'devops', level: 85 },
+    // Data Engineering
+    { name: 'dbt', icon: Code2, category: 'data' },
+    { name: 'ETL/ELT', icon: Database, category: 'data' },
+    { name: 'Batch & Streaming Pipelines', icon: Workflow, category: 'data' },
+    { name: 'Dimensional Modeling', icon: Layers, category: 'data' },
+    { name: 'Partitioning & Clustering', icon: Database, category: 'data' },
+    { name: 'Data Quality', icon: Shield, category: 'data' },
+    { name: 'Tableau', icon: BarChart3, category: 'data' },
 
-    // Analytics & AI
-    { name: 'Tableau', icon: Cpu, category: 'analytics', level: 82 },
-    { name: 'Power BI', icon: Cpu, category: 'analytics', level: 82 },
-    { name: 'Data Analysis', icon: BarChart3, category: 'analytics', level: 85 },
-    { name: 'Pandas', icon: Code2, category: 'analytics', level: 92 },
-    { name: 'Agile', icon: Code2, category: 'analytics', level: 92 },
-    { name: 'Glean', icon: Code2, category: 'analytics', level: 92 },
-    { name: 'Gemini', icon: Code2, category: 'analytics', level: 92 },
-    { name: 'GitHub Copilot', icon: GitBranch, category: 'analytics', level: 92 },
-    { name: 'Cursor', icon: Code2, category: 'analytics', level: 92 },
+    // Data Sources
+    { name: 'Salesforce', icon: Cloud, category: 'sources' },
+    { name: 'MuleSoft', icon: Workflow, category: 'sources' },
+    { name: 'ServiceNow REST API', icon: Server, category: 'sources' },
+    { name: 'SAP', icon: Server, category: 'sources' },
+    { name: 'Oracle', icon: Database, category: 'sources' },
+    { name: 'PostgreSQL', icon: Database, category: 'sources' },
+    { name: 'SQL Server', icon: Database, category: 'sources' },
+    { name: 'Parquet', icon: Box, category: 'sources' },
+    { name: 'JSON', icon: Code2, category: 'sources' },
+
+    // DevOps & Security
+    { name: 'Git', icon: GitBranch, category: 'devops' },
+    { name: 'GitHub Actions', icon: GitBranch, category: 'devops' },
+    { name: 'Docker', icon: Box, category: 'devops' },
+    { name: 'Terraform', icon: Layers, category: 'devops' },
+    { name: 'CI/CD', icon: Workflow, category: 'devops' },
+    { name: 'Cloud Logging & Monitoring', icon: Cpu, category: 'devops' },
+    { name: 'Wiz', icon: Shield, category: 'devops' },
+    { name: 'HIPAA', icon: Shield, category: 'devops' },
+
+    // AI Tools
+    { name: 'Claude', icon: Cpu, category: 'ai' },
+    { name: 'Glean', icon: Cpu, category: 'ai' },
+    { name: 'GitHub Copilot', icon: GitBranch, category: 'ai' },
+    { name: 'Cursor', icon: Code2, category: 'ai' },
+    { name: 'Gemini', icon: Cpu, category: 'ai' },
   ];
 
   const filteredSkills = activeCategory === 'all' 
@@ -279,8 +240,8 @@ const Skills = () => {
             <span className="gradient-text">Technologies</span>
           </h2>
           <p className="text-gray-400 max-w-2xl mx-auto">
-            A comprehensive toolkit built over years of solving complex data challenges 
-            across the entire data lifecycle.
+            The tools I use every day to build, run and secure data pipelines,
+            grouped the same way as my resume.
           </p>
         </div>
 
@@ -324,24 +285,12 @@ const Skills = () => {
                   <div className="w-10 h-10 rounded-lg bg-[#0a0a0a] flex items-center justify-center group-hover:bg-[#d1e29d]/10 transition-colors">
                     <skill.icon className="w-5 h-5 text-gray-400 group-hover:text-[#d1e29d] transition-colors" />
                   </div>
-                  <span className="text-xs text-gray-500">{skill.level}%</span>
                 </div>
 
                 {/* Name */}
-                <h3 className="text-sm font-semibold text-white group-hover:text-[#d1e29d] transition-colors mb-2">
+                <h3 className="text-sm font-semibold text-white group-hover:text-[#d1e29d] transition-colors">
                   {skill.name}
                 </h3>
-
-                {/* Progress Bar */}
-                <div className="h-1.5 bg-[#0a0a0a] rounded-full overflow-hidden">
-                  <div
-                    className="h-full bg-gradient-to-r from-[#d1e29d] to-[#a8c66c] rounded-full transition-all duration-1000 ease-out"
-                    style={{ 
-                      width: isVisible ? `${skill.level}%` : '0%',
-                      transitionDelay: `${index * 0.1 + 0.5}s`
-                    }}
-                  />
-                </div>
 
                 {/* Hover Glow */}
                 <div className="absolute inset-0 rounded-xl bg-[#d1e29d]/5 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
@@ -353,9 +302,9 @@ const Skills = () => {
         {/* Bottom Stats */}
         <div className={`grid grid-cols-3 gap-8 mt-16 pt-8 border-t border-[#3d3d3d]/50 transition-all duration-1000 delay-500 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
           {[
-            { value: '50+', label: 'Technologies' },
-            { value: '4.5+', label: 'Years Experience' },
-            { value: '100+', label: 'Production Data Pipelines' },
+            { value: `${skills.length}`, label: 'Technologies' },
+            { value: '5+', label: 'Years Experience' },
+            { value: '14+', label: 'Production Data Pipelines' },
           ].map((stat) => (
             <div key={stat.label} className="text-center">
               <div className="text-3xl font-bold gradient-text mb-1">{stat.value}</div>

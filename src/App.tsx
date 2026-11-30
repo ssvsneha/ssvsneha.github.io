@@ -7,6 +7,7 @@ import About from './sections/About';
 import Experience from './sections/Experience';
 import Projects from './sections/Projects';
 import Skills from './sections/Skills';
+import Credentials from './sections/Credentials';
 import Contact from './sections/Contact';
 import Footer from './sections/Footer';
 
@@ -42,6 +43,7 @@ function App() {
         <Experience />
         <Projects />
         <Skills />
+        <Credentials />
         <Contact />
         <Footer />
       </main>

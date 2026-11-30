@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowDown, Sparkles, Code2, BarChart3, Database } from 'lucide-react';
+import { ArrowDown, Sparkles, Bot, Cloud, Database, Download } from 'lucide-react';
+import { SHOW_RESUME, RESUME_PATH } from '../config';
 
 const Hero = () => {
   const [isVisible, setIsVisible] = useState(false);
@@ -55,13 +56,6 @@ const Hero = () => {
     }
   };
 
-  const scrollToContact = () => {
-    const element = document.getElementById('contact');
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
   return (
     <section
       id="home"
@@ -110,9 +104,10 @@ const Hero = () => {
               className="text-lg text-gray-400 max-w-xl leading-relaxed"
               style={{ transitionDelay: '0.5s' }}
             >
-             Experienced professional with 4.5+ years of diverse expertise across data engineering, data analysis, software engineering, and cybersecurity. 
-             Skilled in developing robust data infrastructures, extracting actionable insights from complex datasets, and building secure, scalable software 
-             solutions.
+              Data Engineer with 5 years of experience building batch and streaming pipelines on
+              Google Cloud (BigQuery, Dataflow, Pub/Sub, Cloud Composer, dbt) in consumer goods and
+              healthcare. I also build AI agents, like a Claude-powered agent that diagnoses failed
+              Airflow DAGs and opens fix pull requests.
             </p>
 
             {/* Career Path Pills */}
@@ -122,8 +117,8 @@ const Hero = () => {
             >
               {[
                 { icon: Database, label: 'Data Engineer', color: 'from-[#d1e29d]/20 to-[#a8c66c]/10' },
-                { icon: BarChart3, label: 'Data Analyst', color: 'from-purple-500/20 to-purple-600/10' },
-                { icon: Code2, label: 'Software Engineer', color: 'from-blue-500/20 to-blue-600/10' },                
+                { icon: Cloud, label: 'GCP & BigQuery', color: 'from-blue-500/20 to-blue-600/10' },
+                { icon: Bot, label: 'AI Agents', color: 'from-purple-500/20 to-purple-600/10' },
               ].map((item, index) => (
                 <div
                   key={item.label}
@@ -149,12 +144,18 @@ const Hero = () => {
                 <ArrowDown className="w-4 h-4 group-hover:translate-y-1 transition-transform" />
               </button>
               
-              <button
-                onClick={scrollToContact}
-                className="px-8 py-4 border border-[#3d3d3d] text-white font-semibold rounded-lg hover:border-[#d1e29d] hover:bg-[#d1e29d]/5 transition-all duration-300"
-              >
-                Get in Touch
-              </button>
+              {SHOW_RESUME && (
+                <a
+                  href={RESUME_PATH}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  download="Snehavarsha_Sriram_Data_Engineer_Resume.pdf"
+                  className="flex items-center gap-2 px-8 py-4 border border-[#d1e29d]/50 text-[#d1e29d] font-semibold rounded-lg hover:bg-[#d1e29d]/10 transition-all duration-300"
+                >
+                  Download Resume
+                  <Download className="w-4 h-4" />
+                </a>
+              )}
             </div>
 
             {/* Stats */}
@@ -163,9 +164,9 @@ const Hero = () => {
               style={{ transitionDelay: '0.8s' }}
             >
               {[
-                { value: '4.5+', label: 'Years Experience' },
-                { value: '100+', label: 'Production Data Pipelines' },
-                { value: '99.9%', label: 'Uptime Achieved' },
+                { value: '5+', label: 'Years Experience' },
+                { value: '1.2 TB', label: 'Processed Daily' },
+                { value: '$33K+', label: 'Yearly Cloud Savings' },
               ].map((stat) => (
                 <div key={stat.label} className="space-y-1">
                   <div className="text-2xl sm:text-3xl font-bold gradient-text">{stat.value}</div>
@@ -233,7 +234,7 @@ const Hero = () => {
                   <div className="glass rounded-xl p-4 space-y-2">
                     <div className="flex items-center gap-2">
                       <div className="w-2 h-2 rounded-full bg-[#d1e29d] animate-pulse" />
-                      <span className="text-xs text-[#d1e29d]">Available for work</span>
+                      <span className="text-xs text-[#d1e29d]">Open to Data Engineer roles</span>
                     </div>
                     <p className="text-sm text-gray-300">Building data solutions that scale</p>
                   </div>
