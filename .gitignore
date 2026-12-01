@@ -45,3 +45,4 @@ coverage
 *.pem
 .vercel
 .netlify
+.DS_Store

@@ -4,7 +4,7 @@ import { Award, TrendingUp, Zap, Target } from 'lucide-react';
 const About = () => {
   const sectionRef = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState(false);
-  const [counters, setCounters] = useState({ years: 0, projects: 0, uptime: 0 });
+  const [counters, setCounters] = useState({ years: 0, pipelines: 0, failures: 0 });
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -23,9 +23,9 @@ const About = () => {
             const easeOut = 1 - Math.pow(1 - progress, 3);
             
             setCounters({
-              years: Math.floor(4 * easeOut),
-              projects: Math.floor(50 * easeOut),
-              uptime: Math.floor(99 * easeOut),
+              years: Math.floor(5 * easeOut),
+              pipelines: Math.floor(14 * easeOut),
+              failures: Math.floor(60 * easeOut),
             });
             
             if (step >= steps) clearInterval(timer);
@@ -45,23 +45,23 @@ const About = () => {
   const highlights = [
     {
       icon: TrendingUp,
-      title: 'Data-Driven',
-      description: 'Every decision backed by insights and analytics',
+      title: 'Cost Savings',
+      description: '$2,800/month saved by redesigning BigQuery models',
     },
     {
       icon: Zap,
-      title: 'High Performance',
-      description: 'Optimized pipelines processing millions of records',
+      title: 'Reliability',
+      description: '60% fewer failures on a pipeline loading 4M+ records',
     },
     {
       icon: Target,
-      title: 'Precision Focus',
-      description: 'Meticulous attention to data quality and accuracy',
+      title: 'AI-Ready Data',
+      description: 'Feature-ready datasets for 10+ ML pipelines',
     },
     {
       icon: Award,
-      title: 'Best Practices',
-      description: 'Following industry standards and modern architectures',
+      title: 'Secure by Design',
+      description: 'HIPAA-compliant healthcare data and governed cloud setups',
     },
   ];
 
@@ -122,13 +122,13 @@ const About = () => {
               </div>
               
               <div className="absolute bottom-0 left-0 glass rounded-xl p-4 floating" style={{ animationDelay: '1s' }}>
-                <div className="text-2xl font-bold text-[#d1e29d]">{counters.projects}+</div>
-                <div className="text-xs text-gray-400">Projects</div>
+                <div className="text-2xl font-bold text-[#d1e29d]">{counters.pipelines}+</div>
+                <div className="text-xs text-gray-400">Pipelines Built</div>
               </div>
               
               <div className="absolute top-1/2 -left-4 glass rounded-xl p-4 floating" style={{ animationDelay: '2s' }}>
-                <div className="text-2xl font-bold text-[#d1e29d]">{counters.uptime}.9%</div>
-                <div className="text-xs text-gray-400">Uptime</div>
+                <div className="text-2xl font-bold text-[#d1e29d]">{counters.failures}%</div>
+                <div className="text-xs text-gray-400">Fewer Failures</div>
               </div>
             </div>
           </div>
@@ -150,19 +150,19 @@ const About = () => {
             {/* Description */}
             <div className="space-y-4 text-gray-400 leading-relaxed">
               <p>
-                My journey began with a curiosity for patterns—how raw, unstructured information 
-                could be transformed into meaningful insights that drive decisions. Starting as a 
-                Software Engineer, I built a strong foundation in coding and system architecture.
+                I started my career at Cerner, building GCP pipelines for healthcare data: 2M+
+                records a day, moved between cloud and on-prem systems under HIPAA rules.
               </p>
               <p>
-                Transitioning to Data Analysis, I discovered my passion for uncovering stories 
-                hidden in numbers. Today, as a Data Engineer, I combine both worlds—building 
-                robust pipelines that transform data at scale while ensuring it tells the right 
-                story.
+                Today at General Mills, I build and run batch and near-real-time pipelines on
+                BigQuery, Dataflow, Cloud Composer, Pub/Sub and dbt. They bring in data from
+                Salesforce, MuleSoft, SAP, Oracle and ServiceNow, and feed Tableau reports and
+                ML teams.
               </p>
               <p>
-                I specialize in cloud-native data architectures, real-time streaming, and 
-                building data platforms that empower organizations to make data-driven decisions.
+                I care about cost, reliability and making data ready for AI. That means lowering
+                cloud spend, cutting pipeline failures, and building AI agents that help engineers
+                fix broken pipelines faster.
               </p>
             </div>
 

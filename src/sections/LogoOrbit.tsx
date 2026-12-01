@@ -18,7 +18,7 @@ const LogoOrbit = () => {
     { icon: Database, name: 'PostgreSQL' },
     { icon: Server, name: 'Oracle' },
     { icon: Cpu, name: 'Python' },
-    { icon: Layers, name: 'Kubernetes' },
+    { icon: Layers, name: 'BigQuery' },
     { icon: Box, name: 'Docker' },
     { icon: Terminal, name: 'Airflow' },
     { icon: GitBranch, name: 'Git' },

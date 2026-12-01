@@ -1,4 +1,5 @@
-import { Database, Heart, ArrowUp } from 'lucide-react';
+import { Database, Download, ArrowUp } from 'lucide-react';
+import { SHOW_RESUME, RESUME_PATH } from '../config';
 
 const Footer = () => {
   const scrollToTop = () => {
@@ -16,16 +17,8 @@ const Footer = () => {
         { label: 'Experience', href: '#experience' },
         { label: 'Projects', href: '#projects' },
         { label: 'Skills', href: '#skills' },
+        { label: 'Credentials', href: '#credentials' },
         { label: 'Contact', href: '#contact' },
-      ],
-    },
-    {
-      title: 'Services',
-      links: [
-        { label: 'Data Engineering', href: '#' },
-        { label: 'Cloud Architecture', href: '#' },
-        { label: 'Analytics', href: '#' },
-        { label: 'Consulting', href: '#' },
       ],
     },
     {
@@ -33,7 +26,7 @@ const Footer = () => {
       links: [
         { label: 'LinkedIn', href: 'https://www.linkedin.com/in/snehavarsha/' },
         { label: 'GitHub', href: 'https://github.com/snehassv' },
-        { label: 'Email',  href: 'mailto:snehasriram.contact@gmail.com?subject=Portfolio%20Inquiry&body=Hi%20Sneha,%20I%20came%20across%20your%20portfolio...' },
+        { label: 'Email',  href: 'mailto:snehasriram284@gmail.com?subject=Portfolio%20Inquiry&body=Hi%20Sneha,%20I%20came%20across%20your%20portfolio...' },
       ],
     },
   ];
@@ -44,7 +37,7 @@ const Footer = () => {
       <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] to-transparent" />
 
       <div className="section-container max-w-7xl mx-auto relative">
-        <div className="grid md:grid-cols-2 lg:grid-cols-5 gap-12 mb-12">
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
           {/* Brand */}
           <div className="lg:col-span-2">
             <div className="flex items-center gap-2 mb-4">
@@ -54,15 +47,20 @@ const Footer = () => {
               <span className="text-lg font-semibold text-white">Sneha Sriram</span>
             </div>
             <p className="text-gray-400 text-sm mb-6 max-w-sm">
-              Data Engineer passionate about building scalable data solutions 
-              that transform how organizations leverage their data.
+              Data Engineer building batch and streaming pipelines on Google Cloud,
+              and AI agents that help teams run them.
             </p>
-            <div className="flex items-center gap-2 text-sm text-gray-500">
-              <span>Made with</span>
-              <Heart className="w-4 h-4 text-red-500 fill-red-500" />
-              <span>and lots of</span>
-              <span className="text-[#d1e29d]">coffee</span>
-            </div>
+            {SHOW_RESUME && (
+              <a
+                href={RESUME_PATH}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-sm text-[#d1e29d] hover:underline"
+              >
+                Download my resume
+                <Download className="w-4 h-4" />
+              </a>
+            )}
           </div>
 
           {/* Links */}

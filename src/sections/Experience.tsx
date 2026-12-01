@@ -28,33 +28,34 @@ const Experience = () => {
       role: 'Data Engineer',
       company: 'General Mills',
       location: 'Minneapolis, MN',
-      period: '2023 - Present',
-      description: 'Leading data infrastructure initiatives, building real-time analytics pipelines processing 10M+ events daily. Architected cloud-native data platform on GCP reducing costs by 40%.',
+      period: 'Jul 2023 - Present',
+      description: 'Building batch and near-real-time pipelines on Google Cloud that bring together data from 7+ enterprise sources for analytics, Tableau and ML teams, plus AI agents that speed up pipeline support.',
       achievements: [
-        'Architected scalable batch and real-time data pipelines on GCP enabling high-throughput, fault-tolerant processing of enterprise datasets',
-        'Designed analytics-ready dimensional data models in BigQuery with partitioning and clustering, improving query performance by ~30% and reducing compute costs',
-        'Built distributed Spark workflows on Databricks to process high-volume data, reducing latency and optimizing cluster resource utilization',
-        'Optimized BigQuery datasets and implemented delta-load mechanisms, reducing storage and processing costs by ~25%',
-        'Implemented CI/CD and Infrastructure as Code using GitHub Actions and Terraform to automate deployments and enforce secure, standardized cloud environments',
-        'Established end-to-end monitoring and observability for ML and data pipelines, improving SLA adherence and reducing incident resolution time',
+        'Designed and deployed a Claude API agent that diagnoses failed Airflow DAGs from Composer and GitHub logs, reports root cause, impact and fix, and raises pull requests for engineer review, removing 30–60 minutes of manual triage per failure (2.5–10 engineer-hours daily)',
+        'Architected a MuleSoft-to-Salesforce integration that retired a legacy system, and reduced failures by 60% on the existing pipeline that loads 4M+ records',
+        'Built and maintained 14+ batch and near-real-time pipelines on BigQuery, Dataflow, Cloud Composer, Pub/Sub and Dataproc with PySpark, processing 1.2 TB daily from 7+ enterprise sources and improving data freshness by 32%',
+        'Evaluated Databricks as a platform option by building Delta Lake tables and comparing them against BigQuery',
+        'Migrated MuleSoft data models to dbt, orchestrated by a dynamic Airflow DAG with reusable dbt macros for logging and testing, and delivered 10+ ML data pipelines producing feature-ready datasets',
+        'Reduced cloud spend by $2,800/month by redesigning BigQuery models (~30% faster queries) and applying partitioning and clustering',
+        'Optimized ServiceNow API ingestion by eliminating duplicate calls, reusing authentication tokens and adding pagination',
+        'Led resolution of business-critical incidents, including a Salesforce data restore, a same-day promotion fix and Oracle-to-GCP data mismatches; recognized by leadership for a best-in-class response',
+        'Automated CI/CD for BigQuery objects and Composer DAGs across Dev, QA and Prod, cutting manual release effort by ~80%, and implemented Terraform and Cloud Logging monitoring that reduced incident resolution time by ~50%',
       ],
-      skills: ['GCP','Python', 'SQL', 'BigQuery', 'dbt', 'Spark', 'Databricks', 'Salesforce', 'PostgreSQL', 'Terraform','Kubernetes', 'ServiceNow', 'Oracle', 'Tableau'],
+      skills: ['GCP', 'BigQuery', 'Dataflow', 'Pub/Sub', 'Cloud Composer', 'Airflow', 'dbt', 'PySpark', 'Dataproc', 'Databricks', 'Python', 'SQL', 'Salesforce', 'MuleSoft', 'ServiceNow', 'Oracle', 'SAP', 'Terraform', 'GitHub Actions', 'Claude', 'Tableau'],
     },
     {
       role: 'Data Engineer',
       company: 'Cerner',
       location: 'India',
-      period: '2020 - 2021',
-      description: 'Built efficient PL/SQL procedures and Python/Java utilities to handle large-scale patient data.',
+      period: 'Jan 2020 - Aug 2021',
+      description: 'Built healthcare data pipelines on GCP and Oracle, with HIPAA-compliant data exchange across cloud and on-prem systems.',
       achievements: [
-        'Developed and optimized scalable ETL pipelines on GCP processing 2M+ healthcare records, ensuring HIPAA compliance',
-        'Developed ETL workflows for clinical data, optimizing queries and reducing processing time by 40% w',
-        'Built an automated data quality monitoring framework using Python scripts for resolving anomalies across 15+ healthcare datasets.',
-        'Implemented source control workflows using Git for version management of PL/SQL packages',
-        'Optimized complex SQL queries and database performance tuning on Oracle databases, improving report generation speed by 35%',
-        'Developed Java-based utilities for data validation and file processing, integrating with existing healthcare information systems'
+        'Engineered GCP pipelines in Python and SQL that processed 2M+ healthcare records a day, with HIPAA-compliant exchange across cloud and on-prem systems',
+        'Built ETL workflows that brought clinical data from several source systems into a central cloud warehouse, cutting processing time by 40%',
+        'Automated data quality checks across 15+ healthcare datasets and kept critical data feeds at 99.5% uptime',
+        'Tuned Oracle SQL for 35% faster reports, and built Java validation tools that cut manual validation effort by 45%',
       ],
-      skills: ['GCP', 'Python', 'ETL', 'Java', 'SQL', 'PL/SQL', 'Oracle'],
+      skills: ['GCP', 'Python', 'SQL', 'ETL', 'Java', 'PL/SQL', 'Oracle', 'HIPAA'],
     },
   ];
 
@@ -98,7 +99,7 @@ const Experience = () => {
           <div className="space-y-12">
             {experiences.map((exp, index) => (
               <div
-                key={exp.role}
+                key={exp.company}
                 className={`relative transition-all duration-700 ${
                   isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
                 }`}

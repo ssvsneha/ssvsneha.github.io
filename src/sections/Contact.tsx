@@ -7,7 +7,6 @@ import {
   Send, 
   Linkedin, 
   Github, 
-  Twitter,
   CheckCircle,
   Loader2
 } from 'lucide-react';
@@ -71,15 +70,14 @@ const Contact = () => {
 };
 
   const contactInfo = [
-    { icon: Mail, label: 'Email', value: 'snehasriram.contact@gmail.com',  href: 'mailto:snehasriram.contact@gmail.com?subject=Portfolio%20Inquiry&body=Hi%20Sneha,%20I%20came%20across%20your%20portfolio...' },
-    { icon: Phone, label: 'Phone', value: '+1(443) 593-4635', href: 'tel:+14435934635' },
+    { icon: Mail, label: 'Email', value: 'snehasriram284@gmail.com', href: 'mailto:snehasriram284@gmail.com?subject=Portfolio%20Inquiry&body=Hi%20Sneha,%20I%20came%20across%20your%20portfolio...' },
+    { icon: Phone, label: 'Phone', value: '+1 (301) 909-8692', href: 'tel:+13019098692' },
     { icon: MapPin, label: 'Location', value: 'Maryland, US', href: 'https://maps.app.goo.gl/tCju9tsDZWD66kVN7' },
   ];
 
   const socialLinks = [
     { icon: Linkedin, label: 'LinkedIn', href: 'https://www.linkedin.com/in/snehavarsha/' },
     { icon: Github, label: 'GitHub', href: 'https://github.com/snehassv' },
-    { icon: Twitter, label: 'Twitter', href: 'https://x.com/GuptaHarini' },
   ];
 
   return (
@@ -101,12 +99,12 @@ const Contact = () => {
             <span className="text-xs text-[#d1e29d] uppercase tracking-wider">Get in Touch</span>
           </div>
           <h2 className="text-4xl lg:text-5xl font-bold text-white mb-4">
-            Let&apos;s Build the{' '}
-            <span className="gradient-text">Future</span>
+            Let&apos;s Work{' '}
+            <span className="gradient-text">Together</span>
           </h2>
           <p className="text-gray-400 max-w-2xl mx-auto">
-            Have a project in mind or want to discuss data engineering solutions? 
-            I&apos;d love to hear from you.
+            Hiring a Data Engineer? I&apos;m open to full-time roles in data engineering
+            and AI-ready data platforms. Send me a message and I&apos;ll get back to you.
           </p>
         </div>
 
@@ -135,7 +133,7 @@ const Contact = () => {
 
             {/* Social Links */}
             <div>
-              <p className="text-sm text-gray-500 mb-4">Follow me on</p>
+              <p className="text-sm text-gray-500 mb-4">Find me on</p>
               <div className="flex gap-3">
                 {socialLinks.map((social) => (
                   <a
@@ -158,8 +156,8 @@ const Contact = () => {
                   <div className="absolute inset-0 w-3 h-3 rounded-full bg-[#d1e29d] animate-ping" />
                 </div>
                 <div>
-                  <p className="text-sm font-medium text-white">Available for freelance</p>
-                  <p className="text-xs text-gray-400">Open to new opportunities</p>
+                  <p className="text-sm font-medium text-white">Open to new opportunities</p>
+                  <p className="text-xs text-gray-400">Full-time Data Engineer roles</p>
                 </div>
               </div>
             </div>
