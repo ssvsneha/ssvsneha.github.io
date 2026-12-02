@@ -1,10 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
-import { Briefcase, Calendar, MapPin, ChevronRight } from 'lucide-react';
+import { Briefcase, Calendar, ChevronDown } from 'lucide-react';
 
 const Experience = () => {
   const sectionRef = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
+  // Which cards show every highlight instead of the first few.
+  const [expanded, setExpanded] = useState<Record<string, boolean>>({});
+  const VISIBLE_HIGHLIGHTS = 6;
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -27,35 +30,45 @@ const Experience = () => {
     {
       role: 'Data Engineer',
       company: 'General Mills',
-      location: 'Minneapolis, MN',
-      period: 'Jul 2023 - Present',
-      description: 'Building batch and near-real-time pipelines on Google Cloud that bring together data from 7+ enterprise sources for analytics, Tableau and ML teams, plus AI agents that speed up pipeline support.',
+      focus: 'Enterprise Data Integration & AI-Driven Operations',
+      period: '2023 - Present',
+      description: 'Building batch and near-real-time pipelines on Google Cloud that bring together Salesforce, Oracle, SAP, ServiceNow and other enterprise sources for analytics, Tableau and ML teams, plus AI agents that speed up pipeline support.',
       achievements: [
-        'Designed and deployed a Claude API agent that diagnoses failed Airflow DAGs from Composer and GitHub logs, reports root cause, impact and fix, and raises pull requests for engineer review, removing 30–60 minutes of manual triage per failure (2.5–10 engineer-hours daily)',
-        'Architected a MuleSoft-to-Salesforce integration that retired a legacy system, and reduced failures by 60% on the existing pipeline that loads 4M+ records',
-        'Built and maintained 14+ batch and near-real-time pipelines on BigQuery, Dataflow, Cloud Composer, Pub/Sub and Dataproc with PySpark, processing 1.2 TB daily from 7+ enterprise sources and improving data freshness by 32%',
+        'Designed and deployed a Claude API agent that finds failed Airflow DAGs and diagnoses each failure from Cloud Composer and GitHub logs. Its UI shows the root cause, confidence level, impact and fix, and it raises a pull request for engineer review when code must change, removing 30–60 minutes of manual triage per failure (2.5–10 engineer-hours a day across 5–10 daily failures)',
+        'Evaluated the agent approach in a 1,350-diagnosis study across three Claude models on 15 reproducible failures; specific root-cause guidance cut unsafe pull requests on unfixable failures from 15% to 3%',
+        'Architected a new MuleSoft-to-Salesforce integration that replaced a legacy system',
+        'Improved the existing MuleSoft-to-Salesforce pipeline that loads 19+ tables, ranging from 100K to 4M+ records each, reducing failures by 60%',
+        'Built and maintained 14+ batch and near-real-time pipelines on BigQuery, Dataflow, Cloud Composer, Pub/Sub and Dataproc with PySpark, processing 1.2 TB a day from Salesforce, Oracle and 5+ other sources and improving data freshness by 32%',
+        'Reduced cloud costs by $2,800/month by redesigning BigQuery models (~30% faster queries, $2,000/month) and applying partitioning and clustering ($800/month)',
+        'Led same-day resolution of business-critical data incidents, including restoring and backfilling deleted Salesforce data and fixing Oracle-to-GCP data mismatches; recognized by leadership for a best-in-class response',
+        'Migrated all MuleSoft tables to dbt models run in order by a dynamic Airflow DAG, and created a reusable dbt trigger-DAG pattern plus dbt macros for logging and testing',
+        'Architected 10+ ML data pipelines with Airflow, dbt and Python that turn raw enterprise data into feature-ready datasets, and built data models for Tableau reporting',
+        'Automated CI/CD for BigQuery objects and Composer DAGs across Dev, QA and Prod, cutting manual release effort by ~80%, and added Terraform, Cloud Logging and audit-table monitoring that reduced incident resolution time by ~50%',
         'Evaluated Databricks as a platform option by building Delta Lake tables and comparing them against BigQuery',
-        'Migrated MuleSoft data models to dbt, orchestrated by a dynamic Airflow DAG with reusable dbt macros for logging and testing, and delivered 10+ ML data pipelines producing feature-ready datasets',
-        'Reduced cloud spend by $2,800/month by redesigning BigQuery models (~30% faster queries) and applying partitioning and clustering',
-        'Optimized ServiceNow API ingestion by eliminating duplicate calls, reusing authentication tokens and adding pagination',
-        'Led resolution of business-critical incidents, including a Salesforce data restore, a same-day promotion fix and Oracle-to-GCP data mismatches; recognized by leadership for a best-in-class response',
-        'Automated CI/CD for BigQuery objects and Composer DAGs across Dev, QA and Prod, cutting manual release effort by ~80%, and implemented Terraform and Cloud Logging monitoring that reduced incident resolution time by ~50%',
+        'Optimized ServiceNow API ingestion by removing duplicate calls, reusing one authentication token per run instead of one per row, adding pagination, and fixing BigQuery schema errors on nested fields',
+        'Designed a new pipeline that ingests Parquet and JSON files for an AI-powered analytics (BI) initiative',
+        'Re-engineered BigQuery Data Transfer Service pipelines during the Cloud Composer migration, and optimized business file loads to reduce runtime and cost',
+        'Remediated a critical Wiz security vulnerability by rotating exposed keys and coordinating the fix across teams, and hardened Cloud Functions workflows against out-of-memory failures',
+        'Partnered with reporting, innovation and application teams to scope and deliver ad-hoc data requests',
+        'Placed runner-up in the General Mills AI Hackathon with a Glean agent that turns consumer and market signals into structured, testable product-concept ideas',
       ],
-      skills: ['GCP', 'BigQuery', 'Dataflow', 'Pub/Sub', 'Cloud Composer', 'Airflow', 'dbt', 'PySpark', 'Dataproc', 'Databricks', 'Python', 'SQL', 'Salesforce', 'MuleSoft', 'ServiceNow', 'Oracle', 'SAP', 'Terraform', 'GitHub Actions', 'Claude', 'Tableau'],
+      skills: ['BigQuery', 'Dataflow', 'Pub/Sub', 'Cloud Composer', 'Airflow', 'Dataproc', 'PySpark', 'Databricks', 'dbt', 'Cloud Functions', 'Terraform', 'GitHub Actions', 'Salesforce', 'MuleSoft', 'ServiceNow', 'Oracle', 'SAP', 'Claude API', 'Glean', 'Python', 'SQL'],
     },
     {
       role: 'Data Engineer',
       company: 'Cerner',
-      location: 'India',
-      period: 'Jan 2020 - Aug 2021',
-      description: 'Built healthcare data pipelines on GCP and Oracle, with HIPAA-compliant data exchange across cloud and on-prem systems.',
+      focus: 'Healthcare Data Pipelines',
+      period: '2020 - 2021',
+      description: 'Built on-prem Oracle data pipelines and a central data warehouse for healthcare data, with HIPAA-compliant data exchange across source systems.',
       achievements: [
-        'Engineered GCP pipelines in Python and SQL that processed 2M+ healthcare records a day, with HIPAA-compliant exchange across cloud and on-prem systems',
-        'Built ETL workflows that brought clinical data from several source systems into a central cloud warehouse, cutting processing time by 40%',
-        'Automated data quality checks across 15+ healthcare datasets and kept critical data feeds at 99.5% uptime',
-        'Tuned Oracle SQL for 35% faster reports, and built Java validation tools that cut manual validation effort by 45%',
+        'Engineered on-prem Oracle data pipelines in Python, SQL and PL/SQL that processed 2M+ healthcare records a day, with HIPAA-compliant data exchange across source systems',
+        'Built ETL workflows that brought clinical data from several source systems into a central Oracle data warehouse, cutting processing time by 40%',
+        'Built automated data quality checks with Python and Oracle stored procedures across 15+ healthcare datasets',
+        'Tuned Oracle SQL with indexing and execution-plan analysis, making report generation 35% faster',
+        'Kept critical healthcare data feeds at 99.5% uptime by troubleshooting pipeline and database failures',
+        'Built Java data validation tools that cut manual validation effort by 45%, and set up Git workflows for PL/SQL, Python and schema changes',
       ],
-      skills: ['GCP', 'Python', 'SQL', 'ETL', 'Java', 'PL/SQL', 'Oracle', 'HIPAA'],
+      skills: ['Oracle', 'PL/SQL', 'SQL', 'Python', 'Java', 'Git', 'Data Warehouse', 'HIPAA'],
     },
   ];
 
@@ -132,25 +145,19 @@ const Experience = () => {
                       <div className="absolute inset-0 rounded-2xl bg-[#d1e29d]/5 blur-xl -z-10" />
                     )}
 
-                    {/* Header */}
-                    <div className="flex flex-wrap items-start justify-between gap-4 mb-4">
-                      <div>
-                        <h3 className="text-xl font-bold text-white group-hover:text-[#d1e29d] transition-colors">
+                    {/* Header: role and dates on one line, then company and focus */}
+                    <div className="mb-4">
+                      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+                        <h3 className="text-xl font-bold text-white whitespace-nowrap group-hover:text-[#d1e29d] transition-colors">
                           {exp.role}
                         </h3>
-                        <div className="flex items-center gap-2 mt-1">
-                          <span className="text-[#d1e29d] font-medium">{exp.company}</span>
-                          <ChevronRight className="w-4 h-4 text-gray-500" />
-                          <span className="text-sm text-gray-500 flex items-center gap-1">
-                            <MapPin className="w-3 h-3" />
-                            {exp.location}
-                          </span>
+                        <div className="flex flex-shrink-0 items-center gap-2 px-3 py-1 rounded-full bg-[#0a0a0a] border border-[#3d3d3d]">
+                          <Calendar className="w-3 h-3 text-[#d1e29d]" />
+                          <span className="text-xs text-gray-400 whitespace-nowrap">{exp.period}</span>
                         </div>
                       </div>
-                      <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-[#0a0a0a] border border-[#3d3d3d]">
-                        <Calendar className="w-3 h-3 text-[#d1e29d]" />
-                        <span className="text-xs text-gray-400">{exp.period}</span>
-                      </div>
+                      <p className="text-[#d1e29d] font-medium mt-1">{exp.company}</p>
+                      <p className="text-sm text-gray-500 mt-0.5">{exp.focus}</p>
                     </div>
 
                     {/* Description */}
@@ -160,13 +167,32 @@ const Experience = () => {
 
                     {/* Achievements */}
                     <ul className="space-y-2 mb-4">
-                      {exp.achievements.map((achievement, i) => (
+                      {(expanded[exp.company]
+                        ? exp.achievements
+                        : exp.achievements.slice(0, VISIBLE_HIGHLIGHTS)
+                      ).map((achievement, i) => (
                         <li key={i} className="flex items-start gap-2 text-sm text-gray-300">
                           <span className="w-1.5 h-1.5 rounded-full bg-[#d1e29d] mt-2 flex-shrink-0" />
                           {achievement}
                         </li>
                       ))}
                     </ul>
+                    {exp.achievements.length > VISIBLE_HIGHLIGHTS && (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setExpanded((prev) => ({ ...prev, [exp.company]: !prev[exp.company] }))
+                        }
+                        className="inline-flex items-center gap-1 mb-4 text-xs text-[#d1e29d] hover:underline"
+                      >
+                        {expanded[exp.company]
+                          ? 'Show fewer highlights'
+                          : `Show all ${exp.achievements.length} highlights`}
+                        <ChevronDown
+                          className={`w-3 h-3 transition-transform ${expanded[exp.company] ? 'rotate-180' : ''}`}
+                        />
+                      </button>
+                    )}
 
                     {/* Skills */}
                     <div className="flex flex-wrap gap-2">

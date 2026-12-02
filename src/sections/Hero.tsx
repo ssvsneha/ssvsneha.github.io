@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowDown, Sparkles, Bot, Cloud, Database, Download } from 'lucide-react';
-import { SHOW_RESUME, RESUME_PATH } from '../config';
+import { SHOW_RESUME, RESUME_URL } from '../config';
 
 const Hero = () => {
   const [isVisible, setIsVisible] = useState(false);
@@ -71,7 +71,7 @@ const Hero = () => {
       <div className="section-container max-w-7xl mx-auto">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-8 items-center">
           {/* Left Content */}
-          <div className={`space-y-8 transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
+          <div className={`space-y-6 transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
             {/* Greeting Badge */}
             <div 
               className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#141414] border border-[#3d3d3d]"
@@ -84,7 +84,7 @@ const Hero = () => {
             {/* Main Heading */}
             <div className="space-y-4">
               <h1 
-                className="text-5xl sm:text-6xl lg:text-7xl font-bold text-white leading-tight"
+                className="text-5xl sm:text-6xl font-bold text-white leading-tight"
                 style={{ transitionDelay: '0.3s' }}
               >
                 Hello, I&apos;m{' '}
@@ -100,14 +100,16 @@ const Hero = () => {
             </div>
 
             {/* Description */}
-            <p 
-              className="text-lg text-gray-400 max-w-xl leading-relaxed"
+            <p
+              className="text-base sm:text-lg text-gray-400 max-w-xl leading-relaxed"
               style={{ transitionDelay: '0.5s' }}
             >
-              Data Engineer with 5 years of experience building batch and streaming pipelines on
-              Google Cloud (BigQuery, Dataflow, Pub/Sub, Cloud Composer, dbt) in consumer goods and
-              healthcare. I also build AI agents, like a Claude-powered agent that diagnoses failed
-              Airflow DAGs and opens fix pull requests.
+              Data Engineer with 5 years of experience designing and operating batch and streaming
+              data pipelines, most recently on Google Cloud: BigQuery, Dataflow, Pub/Sub, Cloud
+              Composer, Dataproc with PySpark, and dbt. Built cloud pipelines for consumer goods at
+              General Mills and Oracle-based on-prem pipelines for healthcare at Cerner, integrating
+              enterprise sources including Salesforce, MuleSoft, Oracle, SAP and ServiceNow, and
+              delivering feature-ready datasets for ML and analytics teams.
             </p>
 
             {/* Career Path Pills */}
@@ -146,10 +148,9 @@ const Hero = () => {
               
               {SHOW_RESUME && (
                 <a
-                  href={RESUME_PATH}
+                  href={RESUME_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  download="Snehavarsha_Sriram_Data_Engineer_Resume.pdf"
                   className="flex items-center gap-2 px-8 py-4 border border-[#d1e29d]/50 text-[#d1e29d] font-semibold rounded-lg hover:bg-[#d1e29d]/10 transition-all duration-300"
                 >
                   Download Resume
@@ -160,7 +161,7 @@ const Hero = () => {
 
             {/* Stats */}
             <div 
-              className="flex gap-8 pt-8 border-t border-[#3d3d3d]/50"
+              className="grid grid-cols-3 gap-4 max-w-md pt-6 border-t border-[#3d3d3d]/50"
               style={{ transitionDelay: '0.8s' }}
             >
               {[
@@ -168,7 +169,7 @@ const Hero = () => {
                 { value: '1.2 TB', label: 'Processed Daily' },
                 { value: '$33K+', label: 'Yearly Cloud Savings' },
               ].map((stat) => (
-                <div key={stat.label} className="space-y-1">
+                <div key={stat.label} className="space-y-1 text-center">
                   <div className="text-2xl sm:text-3xl font-bold gradient-text">{stat.value}</div>
                   <div className="text-xs text-gray-500">{stat.label}</div>
                 </div>
@@ -257,7 +258,7 @@ const Hero = () => {
       </div>
 
       {/* Scroll Indicator */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2">
+      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 hidden xl:flex flex-col items-center gap-2">
         <span className="text-xs text-gray-500">Scroll to explore</span>
         <div className="w-6 h-10 rounded-full border-2 border-[#3d3d3d] flex justify-center pt-2">
           <div className="w-1.5 h-3 rounded-full bg-[#d1e29d] animate-bounce" />

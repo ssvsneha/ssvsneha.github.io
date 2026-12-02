@@ -1,5 +1,5 @@
 import { Database, Download, ArrowUp } from 'lucide-react';
-import { SHOW_RESUME, RESUME_PATH } from '../config';
+import { SHOW_RESUME, RESUME_URL } from '../config';
 
 const Footer = () => {
   const scrollToTop = () => {
@@ -52,7 +52,7 @@ const Footer = () => {
             </p>
             {SHOW_RESUME && (
               <a
-                href={RESUME_PATH}
+                href={RESUME_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 text-sm text-[#d1e29d] hover:underline"
