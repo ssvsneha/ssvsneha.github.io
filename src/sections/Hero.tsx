@@ -104,12 +104,12 @@ const Hero = () => {
               className="text-base sm:text-lg text-gray-400 max-w-xl leading-relaxed"
               style={{ transitionDelay: '0.5s' }}
             >
-              Data Engineer with 5 years of experience designing and operating batch and streaming
-              data pipelines, most recently on Google Cloud: BigQuery, Dataflow, Pub/Sub, Cloud
-              Composer, Dataproc with PySpark, and dbt. Built cloud pipelines for consumer goods at
-              General Mills and Oracle-based on-prem pipelines for healthcare at Cerner, integrating
-              enterprise sources including Salesforce, MuleSoft, Oracle, SAP and ServiceNow, and
-              delivering feature-ready datasets for ML and analytics teams.
+              Data Engineer with 5 years of experience designing and operating batch, incremental and
+              streaming data pipelines, most recently on Google Cloud: BigQuery, Dataflow, Pub/Sub,
+              Cloud Composer, Dataproc with PySpark, and dbt, alongside Kafka, Snowflake, AWS and
+              Azure. Built cloud pipelines for consumer goods at General Mills and on-prem Oracle
+              pipelines for healthcare at Cerner, integrating Salesforce, MuleSoft, Oracle, SAP and
+              ServiceNow and delivering feature-ready datasets for ML and analytics.
             </p>
 
             {/* Career Path Pills */}

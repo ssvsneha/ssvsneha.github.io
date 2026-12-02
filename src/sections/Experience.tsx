@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Briefcase, Calendar, ChevronDown } from 'lucide-react';
+import { Briefcase, Calendar, ChevronDown, TrendingUp } from 'lucide-react';
 
 const Experience = () => {
   const sectionRef = useRef<HTMLDivElement>(null);
@@ -32,41 +32,43 @@ const Experience = () => {
       company: 'General Mills',
       focus: 'Enterprise Data Integration & AI-Driven Operations',
       period: '2023 - Present',
-      description: 'Building batch and near-real-time pipelines on Google Cloud that bring together Salesforce, Oracle, SAP, ServiceNow and other enterprise sources for analytics, Tableau and ML teams, plus AI agents that speed up pipeline support.',
+      note: 'Promoted twice, each with a job band upgrade',
+      description: 'Building batch, incremental and near-real-time pipelines on Google Cloud, alongside Kafka, Snowflake, AWS and Azure, that bring together Salesforce, Oracle, SAP, ServiceNow and other enterprise sources for analytics, BI and ML teams, plus AI agents that speed up pipeline support.',
       achievements: [
         'Designed and deployed a Claude API agent that finds failed Airflow DAGs and diagnoses each failure from Cloud Composer and GitHub logs. Its UI shows the root cause, confidence level, impact and fix, and it raises a pull request for engineer review when code must change, removing 30–60 minutes of manual triage per failure (2.5–10 engineer-hours a day across 5–10 daily failures)',
         'Evaluated the agent approach in a 1,350-diagnosis study across three Claude models on 15 reproducible failures; specific root-cause guidance cut unsafe pull requests on unfixable failures from 15% to 3%',
-        'Architected a new MuleSoft-to-Salesforce integration that replaced a legacy system',
-        'Improved the existing MuleSoft-to-Salesforce pipeline that loads 19+ tables, ranging from 100K to 4M+ records each, reducing failures by 60%',
-        'Built and maintained 14+ batch and near-real-time pipelines on BigQuery, Dataflow, Cloud Composer, Pub/Sub and Dataproc with PySpark, processing 1.2 TB a day from Salesforce, Oracle and 5+ other sources and improving data freshness by 32%',
+        'Architected a new MuleSoft-to-Salesforce integration that replaced a legacy system, and improved the existing pipeline that loads 19+ tables (100K to 4M+ records each), reducing failures by 60%',
+        'Built and maintained 14+ batch, incremental and near-real-time pipelines on BigQuery, Dataflow, Cloud Composer, Pub/Sub and Dataproc with PySpark, processing 1.2 TB a day from Salesforce, Oracle and 5+ other sources and improving data freshness by 32%; evaluated Databricks by building Delta Lake tables and comparing them against BigQuery',
         'Reduced cloud costs by $2,800/month by redesigning BigQuery models (~30% faster queries, $2,000/month) and applying partitioning and clustering ($800/month)',
-        'Led same-day resolution of business-critical data incidents, including restoring and backfilling deleted Salesforce data and fixing Oracle-to-GCP data mismatches; recognized by leadership for a best-in-class response',
+        'Streamed event data with a Confluent Kafka producer exposed through Apigee APIs into the GCP data platform',
+        'Built BigQuery–Snowflake data sharing through Cloud Storage, including Snowflake on Azure for exchange with an external analytics partner, and loaded Alation Cloud metadata from Snowflake into BigQuery',
+        'Set up Amazon Marketing Cloud insights that schedule data requests and land output in Amazon S3, and integrated SmartLabel digital-disclosure data from a vendor platform hosted on AWS',
+        'Configured Azure app registration for application SSO and Hasura roles and consent for secure access to GCP data; managed releases in Azure DevOps',
         'Migrated all MuleSoft tables to dbt models run in order by a dynamic Airflow DAG, and created a reusable dbt trigger-DAG pattern plus dbt macros for logging and testing',
-        'Architected 10+ ML data pipelines with Airflow, dbt and Python that turn raw enterprise data into feature-ready datasets, and built data models for Tableau reporting',
+        'Architected 10+ ML data pipelines with Airflow, dbt and Python that turn raw enterprise data into feature-ready datasets, and built data models for Tableau and Looker reporting',
+        'Optimized ServiceNow API ingestion by removing duplicate calls, reusing one auth token per run instead of one per row, adding pagination, and fixing nested-field schema errors',
+        'Designed a Parquet and JSON ingestion pipeline for an AI-powered analytics initiative, and re-engineered BigQuery Data Transfer Service pipelines during the Composer migration',
+        'Led several data projects from design through production, and mentored junior engineers on pipeline design, dbt and code reviews',
+        'Led same-day resolution of business-critical data incidents, including restoring and backfilling deleted Salesforce data and fixing Oracle-to-GCP data mismatches; recognized by leadership for a best-in-class response',
         'Automated CI/CD for BigQuery objects and Composer DAGs across Dev, QA and Prod, cutting manual release effort by ~80%, and added Terraform, Cloud Logging and audit-table monitoring that reduced incident resolution time by ~50%',
-        'Evaluated Databricks as a platform option by building Delta Lake tables and comparing them against BigQuery',
-        'Optimized ServiceNow API ingestion by removing duplicate calls, reusing one authentication token per run instead of one per row, adding pagination, and fixing BigQuery schema errors on nested fields',
-        'Designed a new pipeline that ingests Parquet and JSON files for an AI-powered analytics (BI) initiative',
-        'Re-engineered BigQuery Data Transfer Service pipelines during the Cloud Composer migration, and optimized business file loads to reduce runtime and cost',
-        'Remediated a critical Wiz security vulnerability by rotating exposed keys and coordinating the fix across teams, and hardened Cloud Functions workflows against out-of-memory failures',
-        'Partnered with reporting, innovation and application teams to scope and deliver ad-hoc data requests',
+        'Remediated a critical Wiz vulnerability by rotating exposed keys across teams, and hardened Cloud Functions against out-of-memory failures',
         'Placed runner-up in the General Mills AI Hackathon with a Glean agent that turns consumer and market signals into structured, testable product-concept ideas',
       ],
-      skills: ['BigQuery', 'Dataflow', 'Pub/Sub', 'Cloud Composer', 'Airflow', 'Dataproc', 'PySpark', 'Databricks', 'dbt', 'Cloud Functions', 'Terraform', 'GitHub Actions', 'Salesforce', 'MuleSoft', 'ServiceNow', 'Oracle', 'SAP', 'Claude API', 'Glean', 'Python', 'SQL'],
+      skills: ['BigQuery', 'Dataflow', 'Pub/Sub', 'Cloud Composer', 'Airflow', 'Dataproc', 'PySpark', 'dbt', 'Kafka', 'Snowflake', 'Databricks', 'AWS', 'Azure', 'Apigee', 'Terraform', 'GitHub Actions', 'Salesforce', 'MuleSoft', 'ServiceNow', 'Oracle', 'SAP', 'Claude API', 'Glean', 'Looker', 'Python', 'SQL'],
     },
     {
       role: 'Data Engineer',
       company: 'Cerner',
       focus: 'Healthcare Data Pipelines',
       period: '2020 - 2021',
+      note: 'Promoted within 20 months',
       description: 'Built on-prem Oracle data pipelines and a central data warehouse for healthcare data, with HIPAA-compliant data exchange across source systems.',
       achievements: [
         'Engineered on-prem Oracle data pipelines in Python, SQL and PL/SQL that processed 2M+ healthcare records a day, with HIPAA-compliant data exchange across source systems',
         'Built ETL workflows that brought clinical data from several source systems into a central Oracle data warehouse, cutting processing time by 40%',
-        'Built automated data quality checks with Python and Oracle stored procedures across 15+ healthcare datasets',
         'Tuned Oracle SQL with indexing and execution-plan analysis, making report generation 35% faster',
         'Kept critical healthcare data feeds at 99.5% uptime by troubleshooting pipeline and database failures',
-        'Built Java data validation tools that cut manual validation effort by 45%, and set up Git workflows for PL/SQL, Python and schema changes',
+        'Built automated data quality checks across 15+ healthcare datasets and Java validation tools that cut manual validation effort by 45%; set up Git workflows for PL/SQL, Python and schema changes',
       ],
       skills: ['Oracle', 'PL/SQL', 'SQL', 'Python', 'Java', 'Git', 'Data Warehouse', 'HIPAA'],
     },
@@ -158,6 +160,10 @@ const Experience = () => {
                       </div>
                       <p className="text-[#d1e29d] font-medium mt-1">{exp.company}</p>
                       <p className="text-sm text-gray-500 mt-0.5">{exp.focus}</p>
+                      <p className="inline-flex items-center gap-1.5 mt-2 px-2.5 py-1 rounded-full text-xs text-[#d1e29d] bg-[#d1e29d]/10 border border-[#d1e29d]/30">
+                        <TrendingUp className="w-3 h-3" />
+                        {exp.note}
+                      </p>
                     </div>
 
                     {/* Description */}
