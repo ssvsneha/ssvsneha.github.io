@@ -22,33 +22,33 @@ const Credentials = () => {
     return () => observer.disconnect();
   }, []);
 
-  const education = [
+  type CredentialItem = { title: string; detail: string; org: string; period?: string };
+
+  const education: CredentialItem[] = [
     {
       title: 'Master of Professional Studies',
       detail: 'Computer and Information Systems',
       org: 'University of Maryland, Baltimore County (UMBC)',
-      period: 'Aug 2021 - May 2023',
+      period: '2021 - 2023',
     },
     {
       title: 'Bachelor of Technology',
       detail: 'Computer Science and Engineering',
       org: 'Amrita Vishwa Vidyapeetham, India',
-      period: 'Jul 2016 - Jun 2020',
+      period: '2016 - 2020',
     },
   ];
 
-  const certifications = [
-    {
-      title: 'Professional Machine Learning Engineer',
-      detail: 'Google Cloud Certified',
-      org: 'Google Cloud',
-      period: '2024 - 2026',
-    },
+  const certifications: CredentialItem[] = [
     {
       title: 'Professional Data Engineer',
       detail: 'Google Cloud Certified',
       org: 'Google Cloud',
-      period: '2022 - 2024',
+    },
+    {
+      title: 'Professional Machine Learning Engineer',
+      detail: 'Google Cloud Certified',
+      org: 'Google Cloud',
     },
   ];
 
@@ -90,12 +90,14 @@ const Credentials = () => {
                   </h4>
                   <p className="text-sm text-gray-400 mt-1">{item.detail}</p>
                   <p className="text-sm text-[#d1e29d] mt-1">{item.org}</p>
-                  <div className="inline-flex self-start items-center gap-2 mt-auto pt-4">
-                    <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0a0a0a] border border-[#3d3d3d]">
-                      <Calendar className="w-3 h-3 text-[#d1e29d]" />
-                      <span className="text-xs text-gray-400">{item.period}</span>
-                    </span>
-                  </div>
+                  {item.period && (
+                    <div className="inline-flex self-start items-center gap-2 mt-auto pt-4">
+                      <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0a0a0a] border border-[#3d3d3d]">
+                        <Calendar className="w-3 h-3 text-[#d1e29d]" />
+                        <span className="text-xs text-gray-400">{item.period}</span>
+                      </span>
+                    </div>
+                  )}
                 </div>
               ))}
             </div>

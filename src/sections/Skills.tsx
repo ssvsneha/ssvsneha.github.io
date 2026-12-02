@@ -28,48 +28,47 @@ const Skills = () => {
   const mouseRef = useRef({ x: 0, y: 0 });
   const animationRef = useRef<number | null>(null);
 
-  // Matches the Technical Skills section of the resume
+  // Follows the Technical Skills section of the resume, grouped into six tabs
   const categories = [
     { id: 'all', label: 'All Skills' },
-    { id: 'script', label: 'Languages' },
-    { id: 'cloud', label: 'Cloud & Data Platforms' },
+    { id: 'cloud', label: 'Cloud & Big Data' },
     { id: 'data', label: 'Data Engineering' },
-    { id: 'sources', label: 'Data Sources' },
+    { id: 'sources', label: 'Sources & BI' },
     { id: 'devops', label: 'DevOps & Security' },
-    { id: 'ai', label: 'AI Tools' },
+    { id: 'ai', label: 'AI & GenAI' },
+    { id: 'script', label: 'Languages' },
   ];
 
   const skills: Skill[] = [
-    // Languages
-    { name: 'Python', icon: Code2, category: 'script' },
-    { name: 'SQL', icon: Code2, category: 'script' },
-    { name: 'Java', icon: Code2, category: 'script' },
-    { name: 'PL/SQL', icon: Code2, category: 'script' },
-
-    // Cloud & Data Platforms
+    // Google Cloud, big data processing and other cloud
     { name: 'BigQuery', icon: Cloud, category: 'cloud' },
     { name: 'Dataflow', icon: Workflow, category: 'cloud' },
+    { name: 'Apache Beam', icon: Workflow, category: 'cloud' },
     { name: 'Pub/Sub', icon: Workflow, category: 'cloud' },
     { name: 'Cloud Composer', icon: Layers, category: 'cloud' },
-    { name: 'Airflow', icon: Layers, category: 'cloud' },
     { name: 'Cloud Functions', icon: Cloud, category: 'cloud' },
     { name: 'Dataproc', icon: Cpu, category: 'cloud' },
-    { name: 'PySpark', icon: Terminal, category: 'cloud' },
-    { name: 'BigQuery Data Transfer Service', icon: Database, category: 'cloud' },
     { name: 'Cloud Storage', icon: Box, category: 'cloud' },
+    { name: 'Cloud SQL', icon: Database, category: 'cloud' },
+    { name: 'BigQuery Data Transfer Service', icon: Database, category: 'cloud' },
+    { name: 'PySpark', icon: Terminal, category: 'cloud' },
+    { name: 'Spark', icon: Terminal, category: 'cloud' },
     { name: 'Databricks', icon: Terminal, category: 'cloud' },
     { name: 'AWS', icon: Server, category: 'cloud' },
 
-    // Data Engineering
+    // Orchestration, transformation, modeling and data quality
+    { name: 'Apache Airflow', icon: Layers, category: 'data' },
     { name: 'dbt', icon: Code2, category: 'data' },
     { name: 'ETL/ELT', icon: Database, category: 'data' },
     { name: 'Batch & Streaming Pipelines', icon: Workflow, category: 'data' },
+    { name: 'Data Warehousing', icon: Database, category: 'data' },
     { name: 'Dimensional Modeling', icon: Layers, category: 'data' },
     { name: 'Partitioning & Clustering', icon: Database, category: 'data' },
-    { name: 'Data Quality', icon: Shield, category: 'data' },
-    { name: 'Tableau', icon: BarChart3, category: 'data' },
+    { name: 'Query Optimization', icon: Cpu, category: 'data' },
+    { name: 'Data Quality & Validation', icon: Shield, category: 'data' },
+    { name: 'Monitoring & Alerting', icon: Cpu, category: 'data' },
 
-    // Data Sources
+    // Integrations, sources and BI
     { name: 'Salesforce', icon: Cloud, category: 'sources' },
     { name: 'MuleSoft', icon: Workflow, category: 'sources' },
     { name: 'ServiceNow REST API', icon: Server, category: 'sources' },
@@ -77,25 +76,37 @@ const Skills = () => {
     { name: 'Oracle', icon: Database, category: 'sources' },
     { name: 'PostgreSQL', icon: Database, category: 'sources' },
     { name: 'SQL Server', icon: Database, category: 'sources' },
+    { name: 'REST APIs', icon: Server, category: 'sources' },
     { name: 'Parquet', icon: Box, category: 'sources' },
     { name: 'JSON', icon: Code2, category: 'sources' },
+    { name: 'Tableau', icon: BarChart3, category: 'sources' },
 
-    // DevOps & Security
-    { name: 'Git', icon: GitBranch, category: 'devops' },
+    // DevOps, IaC, security and governance
+    { name: 'Git & GitHub', icon: GitBranch, category: 'devops' },
     { name: 'GitHub Actions', icon: GitBranch, category: 'devops' },
-    { name: 'Docker', icon: Box, category: 'devops' },
-    { name: 'Terraform', icon: Layers, category: 'devops' },
     { name: 'CI/CD', icon: Workflow, category: 'devops' },
+    { name: 'Terraform', icon: Layers, category: 'devops' },
+    { name: 'Docker', icon: Box, category: 'devops' },
+    { name: 'Kubernetes', icon: Layers, category: 'devops' },
     { name: 'Cloud Logging & Monitoring', icon: Cpu, category: 'devops' },
-    { name: 'Wiz', icon: Shield, category: 'devops' },
+    { name: 'Data Governance', icon: Shield, category: 'devops' },
     { name: 'HIPAA', icon: Shield, category: 'devops' },
+    { name: 'Wiz', icon: Shield, category: 'devops' },
 
-    // AI Tools
-    { name: 'Claude', icon: Cpu, category: 'ai' },
+    // AI and GenAI
+    { name: 'Claude API', icon: Cpu, category: 'ai' },
+    { name: 'LLM Agents', icon: Cpu, category: 'ai' },
+    { name: 'LLM Evaluation', icon: BarChart3, category: 'ai' },
     { name: 'Glean', icon: Cpu, category: 'ai' },
     { name: 'GitHub Copilot', icon: GitBranch, category: 'ai' },
     { name: 'Cursor', icon: Code2, category: 'ai' },
     { name: 'Gemini', icon: Cpu, category: 'ai' },
+
+    // Languages
+    { name: 'Python', icon: Code2, category: 'script' },
+    { name: 'SQL', icon: Code2, category: 'script' },
+    { name: 'PL/SQL', icon: Code2, category: 'script' },
+    { name: 'Java', icon: Code2, category: 'script' },
   ];
 
   const filteredSkills = activeCategory === 'all' 
@@ -240,8 +251,8 @@ const Skills = () => {
             <span className="gradient-text">Technologies</span>
           </h2>
           <p className="text-gray-400 max-w-2xl mx-auto">
-            The tools I use every day to build, run and secure data pipelines,
-            grouped the same way as my resume.
+            The tools I use to build, run and secure data pipelines, from Google Cloud
+            and Spark to dbt, Airflow and AI agents.
           </p>
         </div>
 

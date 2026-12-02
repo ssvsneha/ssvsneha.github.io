@@ -51,7 +51,7 @@ const About = () => {
     {
       icon: Zap,
       title: 'Reliability',
-      description: '60% fewer failures on a pipeline loading 4M+ records',
+      description: '60% fewer failures on a 19-table Salesforce pipeline',
     },
     {
       icon: Target,
@@ -150,19 +150,20 @@ const About = () => {
             {/* Description */}
             <div className="space-y-4 text-gray-400 leading-relaxed">
               <p>
-                I started my career at Cerner, building GCP pipelines for healthcare data: 2M+
-                records a day, moved between cloud and on-prem systems under HIPAA rules.
+                I started my career at Cerner, building on-prem Oracle pipelines for healthcare
+                data: 2M+ records a day into a central data warehouse, under HIPAA rules.
               </p>
               <p>
                 Today at General Mills, I build and run batch and near-real-time pipelines on
-                BigQuery, Dataflow, Cloud Composer, Pub/Sub and dbt. They bring in data from
-                Salesforce, MuleSoft, SAP, Oracle and ServiceNow, and feed Tableau reports and
-                ML teams.
+                BigQuery, Dataflow, Cloud Composer, Pub/Sub, Dataproc with PySpark and dbt. They
+                bring in data from Salesforce, MuleSoft, SAP, Oracle and ServiceNow, and deliver
+                feature-ready datasets for ML teams and data models for Tableau reporting.
               </p>
               <p>
                 I care about cost, reliability and making data ready for AI. That means lowering
-                cloud spend, cutting pipeline failures, and building AI agents that help engineers
-                fix broken pipelines faster.
+                cloud spend, cutting pipeline failures, protecting regulated data, and building AI
+                agents that help engineers fix broken pipelines faster, then measuring whether
+                they work, like the 1,350-diagnosis study behind my pipeline triage agent.
               </p>
             </div>
 

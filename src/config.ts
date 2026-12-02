@@ -1,6 +1,4 @@
-// Resume download
-// To turn it on:
-//   1. Put the PDF at public/Snehavarsha_Sriram_Resume.pdf
-//   2. Change SHOW_RESUME to true
-export const SHOW_RESUME = false;
-export const RESUME_PATH = './Snehavarsha_Sriram_Resume.pdf';
+// Resume link
+// The resume is hosted on Google Drive.
+export const RESUME_URL: string = 'https://drive.google.com/file/d/1WIy4HbSdmQ7lEJh-bNftC9fhckflurjL/view?usp=drive_link';
+export const SHOW_RESUME = RESUME_URL !== '';
