@@ -154,16 +154,18 @@ const About = () => {
                 data: 2M+ records a day into a central data warehouse, under HIPAA rules.
               </p>
               <p>
-                Today at General Mills, I build and run batch and near-real-time pipelines on
-                BigQuery, Dataflow, Cloud Composer, Pub/Sub, Dataproc with PySpark and dbt. They
-                bring in data from Salesforce, MuleSoft, SAP, Oracle and ServiceNow, and deliver
-                feature-ready datasets for ML teams and data models for Tableau reporting.
+                Today at General Mills, I build and run batch, incremental and near-real-time
+                pipelines on BigQuery, Dataflow, Cloud Composer, Pub/Sub, Dataproc with PySpark and
+                dbt, alongside Kafka, Snowflake, AWS and Azure. They bring in data from Salesforce,
+                MuleSoft, SAP, Oracle and ServiceNow, and deliver feature-ready datasets for ML
+                teams and data models for Tableau and Looker reporting.
               </p>
               <p>
                 I care about cost, reliability and making data ready for AI. That means lowering
                 cloud spend, cutting pipeline failures, protecting regulated data, and building AI
                 agents that help engineers fix broken pipelines faster, then measuring whether
-                they work, like the 1,350-diagnosis study behind my pipeline triage agent.
+                they work, like the 1,350-diagnosis study behind my pipeline triage agent. I also
+                lead data projects from design to production and mentor junior engineers.
               </p>
             </div>
 

@@ -54,23 +54,32 @@ const Skills = () => {
     { name: 'PySpark', icon: Terminal, category: 'cloud' },
     { name: 'Spark', icon: Terminal, category: 'cloud' },
     { name: 'Databricks', icon: Terminal, category: 'cloud' },
-    { name: 'AWS', icon: Server, category: 'cloud' },
+    { name: 'Apache Kafka (Confluent)', icon: Workflow, category: 'cloud' },
+    { name: 'Snowflake', icon: Database, category: 'cloud' },
+    { name: 'AWS (S3, Amazon Marketing Cloud)', icon: Server, category: 'cloud' },
+    { name: 'Azure (SSO, Azure DevOps)', icon: Server, category: 'cloud' },
 
     // Orchestration, transformation, modeling and data quality
     { name: 'Apache Airflow', icon: Layers, category: 'data' },
     { name: 'dbt', icon: Code2, category: 'data' },
     { name: 'ETL/ELT', icon: Database, category: 'data' },
     { name: 'Batch & Streaming Pipelines', icon: Workflow, category: 'data' },
+    { name: 'Incremental Loads', icon: Workflow, category: 'data' },
+    { name: 'Dynamic DAGs', icon: Layers, category: 'data' },
     { name: 'Data Warehousing', icon: Database, category: 'data' },
     { name: 'Dimensional Modeling', icon: Layers, category: 'data' },
     { name: 'Partitioning & Clustering', icon: Database, category: 'data' },
     { name: 'Query Optimization', icon: Cpu, category: 'data' },
     { name: 'Data Quality & Validation', icon: Shield, category: 'data' },
     { name: 'Monitoring & Alerting', icon: Cpu, category: 'data' },
+    { name: 'Incident Response & Backfills', icon: Shield, category: 'data' },
 
     // Integrations, sources and BI
     { name: 'Salesforce', icon: Cloud, category: 'sources' },
     { name: 'MuleSoft', icon: Workflow, category: 'sources' },
+    { name: 'Apigee', icon: Server, category: 'sources' },
+    { name: 'Hasura', icon: Server, category: 'sources' },
+    { name: 'Alation', icon: Database, category: 'sources' },
     { name: 'ServiceNow REST API', icon: Server, category: 'sources' },
     { name: 'SAP', icon: Server, category: 'sources' },
     { name: 'Oracle', icon: Database, category: 'sources' },
@@ -80,6 +89,7 @@ const Skills = () => {
     { name: 'Parquet', icon: Box, category: 'sources' },
     { name: 'JSON', icon: Code2, category: 'sources' },
     { name: 'Tableau', icon: BarChart3, category: 'sources' },
+    { name: 'Looker', icon: BarChart3, category: 'sources' },
 
     // DevOps, IaC, security and governance
     { name: 'Git & GitHub', icon: GitBranch, category: 'devops' },
@@ -92,6 +102,7 @@ const Skills = () => {
     { name: 'Data Governance', icon: Shield, category: 'devops' },
     { name: 'HIPAA', icon: Shield, category: 'devops' },
     { name: 'Wiz', icon: Shield, category: 'devops' },
+    { name: 'Credential & Key Rotation', icon: Shield, category: 'devops' },
 
     // AI and GenAI
     { name: 'Claude API', icon: Cpu, category: 'ai' },
@@ -251,8 +262,8 @@ const Skills = () => {
             <span className="gradient-text">Technologies</span>
           </h2>
           <p className="text-gray-400 max-w-2xl mx-auto">
-            The tools I use to build, run and secure data pipelines, from Google Cloud
-            and Spark to dbt, Airflow and AI agents.
+            The tools I use to build, run and secure data pipelines, from Google Cloud,
+            Spark, Kafka and Snowflake to dbt, Airflow and AI agents.
           </p>
         </div>
 
