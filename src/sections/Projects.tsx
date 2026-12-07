@@ -50,16 +50,17 @@ const Projects = () => {
     },
     {
       title: 'Chat with Your Data',
-      subtitle: 'Gemini + BigQuery Analytics Assistant',
-      description: 'Streamlit app where users ask questions in plain English. Gemini reads the BigQuery table schema and writes the SQL, unsafe queries are blocked, failed queries are fixed and retried using the BigQuery error, and the results come back as a table plus a plain-English summary.',
+      subtitle: 'Gemini + BigQuery Text-to-SQL',
+      description: 'Ask questions about a 4-table BigQuery dataset in plain English. Gemini writes the SQL; a sqlglot checker blocks unsafe queries and personal-data columns, and a BigQuery dry run stops costly queries before they run. A one-page data dictionary of business rules raised accuracy from 68% to 95% on a 22-question eval. Every question is logged to BigQuery; infrastructure in Terraform.',
       image: 'gradient2',
-      tags: ['Python', 'Gemini API', 'BigQuery', 'Streamlit'],
+      tags: ['Python', 'Gemini API', 'BigQuery', 'sqlglot', 'Terraform', 'Streamlit'],
       metrics: [
-        { label: 'Max Retries', value: '4' },
-        { label: 'Unsafe SQL', value: 'Blocked' },
-        { label: 'Row Limit', value: '100' },
+        { label: 'Eval Accuracy', value: '95%' },
+        { label: 'Without Dictionary', value: '68%' },
+        { label: 'Unsafe & PII SQL', value: 'Blocked' },
       ],
       links: [
+        { label: 'Live Demo', href: 'https://chat-with-data-gemini-bigquery.streamlit.app/' },
         { label: 'GitHub', href: 'https://github.com/snehassv/chat-with-data-gemini-bigquery' },
       ],
     },
